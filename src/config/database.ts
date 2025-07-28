@@ -1,5 +1,12 @@
 import { DataSource } from "typeorm";
 import { User } from "../models/User";
+import { Patient } from "../models/Patient";
+import { Doctor } from "../models/Doctor";
+import { MedicalHistory } from "../models/MedicalHistory";
+import { HealthRecord } from "../models/HealthRecords";
+import { DoctorSlot } from "../models/DoctorSlots";
+import { DoctorAvailability } from "../models/DoctorAvailability";
+import { Appointments } from "../models/Appointments";
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -9,8 +16,8 @@ export const AppDataSource = new DataSource({
   password: process.env.DB_PASSWORD || 'stillwithyou',
   database: process.env.DB_NAME || 'healthhub',
   synchronize: process.env.TYPEORM_SYNCHRONIZE === 'true' || true,
-  logging: process.env.TYPEORM_LOGGING === 'true' || false,
-  entities: [User],
+  logging: process.env.TYPEORM_LOGGING === 'true' || true,
+  entities: [User, Patient, Doctor, MedicalHistory, HealthRecord, DoctorSlot, DoctorAvailability, Appointments],
 });
 
 export const initializeDatabase = async(): Promise<void> => {
