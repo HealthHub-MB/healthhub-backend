@@ -54,3 +54,17 @@ git remote add origin <ssh-link>
 ```
 .env -> database, server, typeORM configurations
 ```
+
+### 3. Database Connection and Start server
+ 
+```
+npm run start:dev
+```
+
+### 4. Created models and intrefaces
+
+```
+to generate uuid we have used 'gen_random_uuid()'
+Run this in Postgres terminal => 
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+```
