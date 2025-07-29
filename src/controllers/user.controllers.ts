@@ -38,19 +38,19 @@ export class UserController{
         }
     }
 
-    async login(req: Request, res: Response, next: NextFunction){
+    async login(req: Request, res: Response, next: NextFunction): Promise<void>{
         try{
             const { email, password} = req.body;
 
             if(!email || !password){
-                return res.status(400).json({
+                 res.status(400).json({
                     message: 'Email and password are required'
                 })
             }
 
             const { user, accessToken, refreshToken} = await this.userService.loginUser(email, password);
 
-            return res.status(200).json({
+             res.status(200).json({
                 message: 'Login successfully',
                 data:{
                     user,

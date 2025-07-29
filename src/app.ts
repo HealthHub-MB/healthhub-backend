@@ -1,5 +1,6 @@
 import express, { Application } from "express";
 import userRoutes from './routes/user.routes';
+import doctorRoutes from './routes/doctor.routes';
 import { errorHandler } from "./middleware/errorHandler";
 
 export class App{
@@ -18,6 +19,7 @@ export class App{
 
     private initializeRoutes(): void{
         this.app.use('/api/users',userRoutes);
+        this.app.use('/api/doctors',doctorRoutes);
     }
 
     private initializeErrorHanding(): void{
