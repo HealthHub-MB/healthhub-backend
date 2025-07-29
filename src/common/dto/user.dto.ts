@@ -8,7 +8,7 @@ export enum UserRole{
 export class CreateUserDto{
     @IsString()
     @IsNotEmpty()
-    name: string;
+    fullName: string;
 
     @IsEmail()
     @IsNotEmpty()

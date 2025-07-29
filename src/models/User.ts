@@ -11,7 +11,7 @@ export class User implements IUser {
   uuid: string;
 
   @Column({ type: 'text' })
-  name: string;
+  fullName: string;
 
   @Column({ type: 'text', unique: true })
   email: string;
