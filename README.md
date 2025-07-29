@@ -5,7 +5,7 @@ document for backend flow ------
 ---- npm init
 
 -- install all the required dependencies
----- npm i express dotenv pg cors nodemon
+---- npm i express dotenv pg cors nodemon jsonwebtoken bcryptjs morgan
 
 -- since, we need typescript in our application for that we need dev-dependencies
 ---- npm i typescript @type/node @type/express ts-node
