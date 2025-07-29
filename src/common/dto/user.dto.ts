@@ -1,7 +1,7 @@
 import { IsEmail, IsEnum, IsNotEmpty, IsString, MinLength } from "class-validator";
 
 export enum UserRole{
-    PATIENT='patent',
+    PATIENT="patient",
     DOCTOR="doctor"
 }
 

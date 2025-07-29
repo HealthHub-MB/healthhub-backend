@@ -8,7 +8,7 @@ document for backend flow ------
 ---- npm i express dotenv pg cors nodemon jsonwebtoken bcryptjs morgan
 
 -- since, we need typescript in our application for that we need dev-dependencies
----- npm i typescript @type/node @type/express ts-node
+---- npm i typescript @types/node @types/express ts-node @types/jsonwebtoken
 
 -- we need to apply class based structure for that we need few more dependencies
 ---- npm i typeorm typedi class-validator class-transformer
