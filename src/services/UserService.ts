@@ -34,7 +34,7 @@ export class UserService {
 
       //creates and persistes a new user entity
       const user = this.userRepository.create({
-        name: data.name,
+        fullName: data.fullName,
         email: data.email,
         password: hashedPassword,
         role: data.role,
@@ -87,7 +87,7 @@ export class UserService {
         return{
             user:{
                 id: user.id,
-                name: user.name,
+                name: user.fullName,
                 email: user.email,
                 role: user.role,
             },

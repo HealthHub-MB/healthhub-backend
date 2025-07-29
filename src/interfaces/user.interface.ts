@@ -6,7 +6,7 @@ export enum UserRole {
 export interface IUser {
   id?: number;
   uuid?:string;
-  name: string;
+  fullName: string;
   email: string;
   password: string;
   role: UserRole;
