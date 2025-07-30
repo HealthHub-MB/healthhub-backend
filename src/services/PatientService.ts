@@ -68,4 +68,23 @@ export class PatientService {
       throw { status: 500, message: "Failed to create patient profile" };
     }
   }
+
+  async getPatientProfile(userId: number): Promise<Patient>{
+    try{
+      const patient = await this.patientRepository.findOne({
+        where: {userId: {id: userId}},
+        relations: ['healthRecords','medicalHistories','userId'],
+      });
+
+      if(!patient){
+        throw {status: 404, message: 'Patient not found'}
+      }
+
+      return patient;
+
+    }catch(error: any){
+      if(error.status) throw error;
+      throw {status: 500, message: 'Failed to fetch patient profile'};
+    }
+  }
 }

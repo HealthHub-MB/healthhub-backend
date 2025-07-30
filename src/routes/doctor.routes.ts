@@ -12,4 +12,10 @@ router.post(
     (req,res,next)=> doctorController.createProfile(req,res,next)
 );
 
+router.get(
+    '/profile',
+    authMiddleware,
+    (req,res,next)=> doctorController.getProfile(req,res,next)
+);
+
 export default router;

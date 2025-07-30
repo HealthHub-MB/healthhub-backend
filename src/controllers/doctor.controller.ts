@@ -27,4 +27,29 @@ export class DoctorController {
       next(error);
     }
   }
+
+  async getProfile(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try{
+      const userId = (req as any).user?.id;
+
+      if(!userId){
+        return next({
+          status: 401, message: 'User not found'
+        })
+      }
+
+      const doctor = await this.doctorService.getDoctorProfile(userId);
+
+      if(!doctor){
+        res.status(404).json({message: "Doctor profile not found"});
+      }
+
+      res.status(200).json({
+        message: 'Doctor profile fetched successfully',
+        data: doctor
+      })
+    }catch(error){
+      next(error);
+    }
+  }
 }

@@ -24,4 +24,20 @@ export class PatientController{
             next(error);
         }
     }
+
+    async getProfile(req: Request, res: Response, next: NextFunction): Promise<void>{
+        try{
+            const userId = (req as any).user?.id;
+
+            const patientProfile = await this.patientService.getPatientProfile(userId);
+
+            res.status(200).json({
+                message: 'Patient profile fetched successfully',
+                data: patientProfile
+            });
+
+        }catch(error){
+            next(error);
+        }
+    }
 }

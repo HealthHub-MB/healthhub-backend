@@ -13,4 +13,5 @@ router.post('/profile', authMiddleware, (req,res,next)=>patientController.comple
 
 router.post('/uploads', authMiddleware, upload.single('file'),(req, res, next) => healthRecordController.uploadHealthRecord(req as any as RequestWithUser, res, next));
 
+router.get('/profile', authMiddleware, (req,res,next)=>patientController.getProfile(req,res,next));
 export default router;
