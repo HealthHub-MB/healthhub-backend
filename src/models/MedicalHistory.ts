@@ -19,7 +19,7 @@ export class MedicalHistory{
     condition: string;
 
     @Column({type: 'text'})
-    allergis: string;
+    allergies: string;
 
     @Column({type: 'jsonb'})
     medications: {medication: string; dosage: string; frequency: string; reason: string }[];

@@ -1,6 +1,7 @@
 import express, { Application } from "express";
 import userRoutes from "./routes/user.routes";
 import doctorRoutes from "./routes/doctor.routes";
+import patientRoutes from './routes/patient.routes';
 import { errorHandler } from "./middleware/errorHandler";
 import cors from "cors";
 export class App {
@@ -20,6 +21,7 @@ export class App {
   private initializeRoutes(): void {
     this.app.use("/api/users", userRoutes);
     this.app.use("/api/doctors", doctorRoutes);
+    this.app.use("/api/patients",patientRoutes);
   }
   private initializeErrorHanding(): void {
     this.app.use(errorHandler);

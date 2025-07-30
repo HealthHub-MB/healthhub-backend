@@ -3,7 +3,7 @@ export interface IHealthRecord {
   uuid?: string; 
   patientId: number;
   filePath: string;
-  description: string;
+  title: string;
   fileType: string;
   uploadedAt?: Date; 
 }

@@ -33,7 +33,7 @@ export class CompletePatientProfileDto{
 
     @IsString()
     @IsOptional()
-    cnoditions?:string;
+    conditions?:string;
 
     @IsString()
     @IsOptional()
