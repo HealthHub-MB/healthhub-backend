@@ -53,7 +53,7 @@ export class DoctorService {
     try{
       const doctor = await this.doctorRepository.findOne({
         where: {userId: {id: userId}},
-        relations: ["availabilities","slots","appointments"]
+        relations: ["availabilities","slots","appointments","userId"]
       });
 
       if(!doctor){
