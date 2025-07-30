@@ -35,7 +35,7 @@ export class Patient {
   @OneToMany(() => MedicalHistory, (history) => history.patientId)
   medicalHistories: MedicalHistory[];
 
-  @OneToMany(() => HealthRecord, (record) => record.patientId)
+  @OneToMany(() => HealthRecord, (record) => record.patient)
   healthRecords: HealthRecord[];
 
   @OneToMany(() => Appointments, (appointment) => appointment.patientId)

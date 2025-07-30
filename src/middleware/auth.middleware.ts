@@ -4,6 +4,14 @@ import jwt from "jsonwebtoken";
 // You should store this in env variables in real apps
 const JWT_SECRET = process.env.ACCESS_TOKEN_SECRET || "thisissupersecretaccesstoken";
 
+export interface RequestWithUser extends Request {
+  user: {
+    id: number;
+    email: string;
+    role: string;
+  };
+}
+
 const authMiddleware = (req: Request, res: Response, next: NextFunction): Response | void => {
   const authHeader = req.headers.authorization;
 
@@ -22,7 +30,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction): Respon
     };
 
     // Attach the decoded user to req.user
-    (req as any).user = {
+    (req as RequestWithUser).user = {
       id: decoded.id,
       email: decoded.email,
       role: decoded.role,

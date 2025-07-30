@@ -9,8 +9,8 @@ export class PatientController{
 
     async completeProfile(req: Request, res: Response, next: NextFunction): Promise<void>{
         try{
-            // const userId = (req as any).user?.id;
-            const userId = (req as any).params.userId;
+            const userId = (req as any).user?.id;
+            // const userId = (req as any).params.userId;
             const profileData: CompletePatientProfileDto = req.body;
 
             const createdProfile = await this.patientService.createPatientProfile(userId, profileData);
