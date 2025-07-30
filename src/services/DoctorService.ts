@@ -48,4 +48,23 @@ export class DoctorService {
       throw { status: 500, message: "Failed to create doctor profile" };
     }
   }
+
+  async getDoctorProfile(userId: number): Promise<Doctor | null>{
+    try{
+      const doctor = await this.doctorRepository.findOne({
+        where: {userId: {id: userId}},
+        relations: ["availabilities","slots","appointments"]
+      });
+
+      if(!doctor){
+        throw {status: 404, message: 'Patient not found'}
+      }
+
+      return doctor;
+
+    }catch (error: any) {
+      if (error.status) throw error;
+      throw { status: 500, message: "Failed to create doctor profile" };
+    }
+  }
 }

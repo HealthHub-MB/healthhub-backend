@@ -18,12 +18,12 @@ export class HealthRecord {
 
   @ManyToOne(() => Patient, (patient) => patient.healthRecords)
   @JoinColumn({ name: 'patient_id' })
-  patientId: Patient;
+  patient: Patient;
 
   @Column({ name: 'file_path', type: 'text' })
   filePath: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'varchar', length: 255 })
   title: string;
 
   @Column({ name: 'file_type', type: 'varchar', length: 50 })
