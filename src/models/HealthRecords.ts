@@ -24,7 +24,7 @@ export class HealthRecord {
   filePath: string;
 
   @Column({ type: 'text' })
-  description: string;
+  title: string;
 
   @Column({ name: 'file_type', type: 'varchar', length: 50 })
   fileType: string;
