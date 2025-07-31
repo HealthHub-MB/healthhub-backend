@@ -52,4 +52,23 @@ export class DoctorController {
       next(error);
     }
   }
+
+  async getAllDoctors(req: Request, res: Response, next: NextFunction): Promise<Response | void>{
+    try{
+      // const doctors = await this.doctorService.getAllDoctors();
+      const {name, specialization, page, limit} = req.query;
+
+      const doctors = await this.doctorService.getAllDoctors({
+        name: name as string,
+        specialization: specialization as string,
+        page: page ? parseInt(page as string) : undefined,
+        limit: limit ? parseInt(limit as string) : undefined
+      })
+
+      return res.status(200).json({doctors});
+    }catch(error){
+      next(error);
+    }
+  }
+
 }
