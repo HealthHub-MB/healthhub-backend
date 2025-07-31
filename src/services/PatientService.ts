@@ -61,6 +61,7 @@ export class PatientService {
       });
 
       await this.medicalHistoryRepository.save(medicalHistory);
+      // await this.patientRepository.save(medicalHistory);
 
       return savedPatient;
     } catch (error: any) {

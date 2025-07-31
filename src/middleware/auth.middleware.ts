@@ -36,6 +36,8 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction): Respon
       role: decoded.role,
     };
 
+    (req as Request & { user?: any }).user = decoded;
+
     return next(); // Pass control to the next middleware or route
   } catch (error) {
     return res.status(401).json({ message: "Unauthorized: Invalid token" });

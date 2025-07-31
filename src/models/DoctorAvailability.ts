@@ -4,9 +4,11 @@ import {
   Column,
   ManyToOne,
   JoinColumn,
+  OneToMany,
 } from 'typeorm';
 import { Doctor } from './Doctor';
 import { weekDay } from '../interfaces/doctor_availability.interface';
+import { DoctorSlot } from './DoctorSlots';
 
 @Entity('doctors_availability')
 export class DoctorAvailability {
@@ -21,11 +23,14 @@ export class DoctorAvailability {
   doctorId: Doctor;
 
   @Column({ type: 'enum', enum: weekDay })
-  day: string;
+  weekDay: string;
 
   @Column({ name: 'start_time', type: 'time' })
   startTime: string;
 
   @Column({ name: 'end_time', type: 'time' })
   endTime: string;
+
+  @OneToMany(()=> DoctorSlot, slot=>slot.availabilityId)
+  slots: DoctorSlot[];
 }
