@@ -5,6 +5,7 @@ import { User } from "../models/User";
 import { AppDataSource } from "../config/database";
 import { CompletePatientProfileDto } from "../common/dto/patient.dto";
 import { MedicalHistory } from "../models/MedicalHistory";
+import { UpdatePatientProfileDto } from "../common/dto/update_patient_profile.dto";
 
 @Service()
 export class PatientService {
@@ -70,22 +71,42 @@ export class PatientService {
     }
   }
 
-  async getPatientProfile(userId: number): Promise<Patient>{
-    try{
+  async getPatientProfile(userId: number): Promise<Patient> {
+    try {
       const patient = await this.patientRepository.findOne({
-        where: {userId: {id: userId}},
-        relations: ['healthRecords','medicalHistories','userId'],
+        where: { userId: { id: userId } },
+        relations: ["healthRecords", "medicalHistories", "userId"],
       });
 
-      if(!patient){
-        throw {status: 404, message: 'Patient not found'}
+      if (!patient) {
+        throw { status: 404, message: "Patient not found" };
       }
 
       return patient;
-
-    }catch(error: any){
-      if(error.status) throw error;
-      throw {status: 500, message: 'Failed to fetch patient profile'};
+    } catch (error: any) {
+      if (error.status) throw error;
+      throw { status: 500, message: "Failed to fetch patient profile" };
     }
+  }
+
+  async updatePatientProfile(
+    userId: number,
+    dto: UpdatePatientProfileDto
+  ): Promise<Patient> {
+    const patient = await this.patientRepository.findOne({
+      where: { userId: { id: userId } },
+      relations: ["userId"],
+    });
+
+    if (!patient) {
+      throw { status: 404, message: "Patient not found" };
+    }
+
+    //update patient with everything from "dto"
+    Object.assign(patient, dto); //simplified version of manual copy from one to another
+
+    //can also use spread operator but that will create new object and since we are using typeorm use this instead
+
+    return await this.patientRepository.save(patient);
   }
 }
