@@ -2,6 +2,7 @@ import { Inject, Service } from "typedi";
 import { PatientService } from "../services/PatientService";
 import { Request, Response, NextFunction } from "express";
 import { CompletePatientProfileDto } from "../common/dto/patient.dto";
+import { UpdatePatientProfileDto } from "../common/dto/update_patient_profile.dto";
 
 @Service()
 export class PatientController {
@@ -28,6 +29,7 @@ export class PatientController {
       });
     } catch (error) {
       next(error);
+
     }
   }
 
@@ -47,6 +49,34 @@ export class PatientController {
         message: "Patient profile fetched successfully",
         data: patientProfile,
       });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async updateProfile(
+
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const dto: UpdatePatientProfileDto = req.body;
+
+      const userId = (req as any).user?.id;
+
+      const updatedProfile = await this.patientService.updatePatientProfile(
+        userId,
+        dto
+      );
+
+      res
+        .status(200)
+        .json({
+          message: "Profile updated successfully",
+          data: updatedProfile,
+        });
+
     } catch (error) {
       next(error);
     }

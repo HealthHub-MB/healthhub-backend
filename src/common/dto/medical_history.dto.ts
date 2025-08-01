@@ -1,7 +1,7 @@
 import { Type } from "class-transformer";
 import { IsArray, IsOptional, IsString, ValidateNested } from "class-validator";
 
-class MedicationDto{
+export class MedicationDto{
     @IsString()
     medication: string;
 
