@@ -13,6 +13,8 @@ router.post('/profile', authMiddleware, (req,res,next)=>patientController.comple
 
 router.post('/uploads', authMiddleware, upload.single('file'),(req, res, next) => healthRecordController.uploadHealthRecord(req as any as RequestWithUser, res, next));
 
+router.get('/uploads', authMiddleware,(req, res, next) => healthRecordController.getAllHealthRecords(req as any as RequestWithUser, res, next));
+
 router.get('/profile', authMiddleware, (req,res,next)=>patientController.getProfile(req,res,next));
 
 router.put('/profile',authMiddleware,(req,res,next)=>patientController.updateProfile(req,res,next));

@@ -29,6 +29,7 @@ export class PatientController {
       });
     } catch (error) {
       next(error);
+
     }
   }
 
@@ -54,6 +55,7 @@ export class PatientController {
   }
 
   async updateProfile(
+
     req: Request,
     res: Response,
     next: NextFunction
@@ -74,6 +76,7 @@ export class PatientController {
           message: "Profile updated successfully",
           data: updatedProfile,
         });
+
     } catch (error) {
       next(error);
     }

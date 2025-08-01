@@ -22,7 +22,7 @@ export class PatientService {
   async createPatientProfile(
     userId: number,
     profileData: CompletePatientProfileDto
-  ): Promise<Patient> {
+  ) {
     try {
       //   const user = await this.userRepository.findOne({
       //     where: { id: userId },
@@ -36,35 +36,38 @@ export class PatientService {
       }
 
       //newcode added
+      if (!profileData?.patientId) {
+        const existingPatient = await this.patientRepository.findOne({
+          where: { userId: { id: userId } }, // 'userId' is a User object
+        });
 
-      const existingPatient = await this.patientRepository.findOne({
-        where: { userId: { id: userId } }, // 'userId' is a User object
-      });
+        if (existingPatient) {
+          throw { status: 400, message: "Patient profile already exists" };
+        }
 
-      if (existingPatient) {
-        throw { status: 400, message: "Patient profile already exists" };
+        const patient = this.patientRepository.create({
+          userId: user,
+          age: profileData.age,
+          gender: profileData.gender,
+          contactNumber: profileData.contactNumber,
+        });
+
+        return this.patientRepository.save(patient);
       }
 
-      const patient = this.patientRepository.create({
-        userId: user,
-        age: profileData.age,
-        gender: profileData.gender,
-        contactNumber: profileData.contactNumber,
-      });
-
-      const savedPatient = await this.patientRepository.save(patient);
+      if (!profileData?.patientId) {
+        throw { status: 400, message: "Patient profile not exists" };
+      }
 
       const medicalHistory = this.medicalHistoryRepository.create({
-        patientId: savedPatient,
+        patientId: profileData?.patientId,
         condition: profileData.conditions || "",
         allergies: profileData.allergies || "",
         medications: profileData.medications || [],
       });
 
-      await this.medicalHistoryRepository.save(medicalHistory);
-      // await this.patientRepository.save(medicalHistory);
+      return this.medicalHistoryRepository.save(medicalHistory);
 
-      return savedPatient;
     } catch (error: any) {
       if (error.status) throw error;
       throw { status: 500, message: "Failed to create patient profile" };
