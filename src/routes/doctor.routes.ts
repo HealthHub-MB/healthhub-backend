@@ -26,4 +26,11 @@ router.get(
     authMiddleware,
     (req,res,next)=> doctorController.getAllDoctors(req,res,next)
 );
+
+//PUT /api/doctors/profile
+router.put(
+    '/profile',
+    authMiddleware,
+    (req,res,next)=> doctorController.updateProfile(req,res,next)
+);
 export default router;

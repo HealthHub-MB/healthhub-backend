@@ -51,5 +51,6 @@ export class CompletePatientProfileDto {
   @Type(() => MedicationDto)
   medications: MedicationDto[];
 
+
   patientId: number;
 }

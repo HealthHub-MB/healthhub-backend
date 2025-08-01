@@ -2,6 +2,7 @@ import { Inject, Service } from "typedi";
 import { CreateDoctorDto } from "../common/dto/doctor.dto";
 import { Request, Response, NextFunction } from "express";
 import { DoctorService } from "../services/DoctorService";
+import { UpdateDoctorProfileDto } from "../common/dto/update_doctor_profile.dto";
 
 @Service()
 export class DoctorController {
@@ -71,4 +72,24 @@ export class DoctorController {
     }
   }
 
+  async updateProfile(req: Request, res: Response, next: NextFunction): Promise<void>{
+    try{
+      const dto: UpdateDoctorProfileDto = req.body;
+
+      const userId = (req as any).user?.id;
+
+      const updatedProfile = await this.doctorService.updateDoctorProfile(
+        userId,
+        dto
+      );
+
+      res.status(200).json({
+        message: "Doctor updated successfully",
+        data: updatedProfile,
+      });
+
+    }catch(error){
+      next(error);
+    }
+  }
 }

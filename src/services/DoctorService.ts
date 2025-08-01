@@ -5,6 +5,7 @@ import { AppDataSource } from "../config/database";
 import { CreateDoctorDto } from "../common/dto/doctor.dto";
 import { User } from "../models/User";
 import { DoctorFilterOptions } from "../interfaces/doctor_filter_options.interface";
+import { UpdateDoctorProfileDto } from "../common/dto/update_doctor_profile.dto";
 
 @Service()
 export class DoctorService {
@@ -67,7 +68,7 @@ export class DoctorService {
       return doctor;
     } catch (error: any) {
       if (error.status) throw error;
-      throw { status: 500, message: "Failed to create doctor profile" };
+      throw { status: 500, message: "Failed to get doctor profile" };
     }
   }
 
@@ -124,5 +125,20 @@ export class DoctorService {
       page,
       limit
     }
+  }
+
+  async updateDoctorProfile(userId: number, dto: UpdateDoctorProfileDto): Promise<Doctor>{
+    const doctor = await this.doctorRepository.findOne({
+      where: {userId: {id: userId}},
+      relations: ["userId"],
+    })
+
+    if(!doctor){
+      throw {status: 404, message: "Docotor not found"};
+    }
+
+    Object.assign(doctor,dto);
+
+    return await this.doctorRepository.save(doctor);
   }
 }
