@@ -35,6 +35,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction): Respon
       email: decoded.email,
       role: decoded.role,
     };
+    
 
     (req as Request & { user?: any }).user = decoded;
 
