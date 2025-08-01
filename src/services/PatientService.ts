@@ -66,6 +66,7 @@ export class PatientService {
       });
 
       return this.medicalHistoryRepository.save(medicalHistory);
+
     } catch (error: any) {
       if (error.status) throw error;
       throw { status: 500, message: "Failed to create patient profile" };
