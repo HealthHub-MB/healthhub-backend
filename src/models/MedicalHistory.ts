@@ -13,7 +13,7 @@ export class MedicalHistory{
         onDelete: 'CASCADE'
     })
     @JoinColumn({name: 'patient_id'})
-    patientId: Patient;
+    patientId: number;
 
     @Column({type: 'text'})
     condition: string;

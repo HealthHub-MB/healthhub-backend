@@ -1,9 +1,7 @@
 import { Response, NextFunction } from "express";
 import { Inject, Service } from "typedi";
 import { HealthRecordService } from "../services/HealthRecordService";
-import { CreateHealthRecordDto } from "../common/dto/health_records.dto";
 import { RequestWithUser } from "../middleware/auth.middleware";
-import { plainToInstance } from "class-transformer";
 
 @Service()
 export class HealthRecordController {
@@ -13,10 +11,8 @@ export class HealthRecordController {
     req: RequestWithUser,
     res: Response,
     next: NextFunction
-  ): Promise<Response | void>  {
+  ): Promise<Response | void> {
     const { file } = req;
-    const dto = plainToInstance(CreateHealthRecordDto, req.body);
-
     if (!file) {
       return res.status(400).json({ message: "File is required" });
     }
@@ -26,11 +22,10 @@ export class HealthRecordController {
         .status(403)
         .json({ message: "Only patients can upload health records" });
     }
-
-        try {
+    try {
       const record = await this.healthRecordService.createHealthRecord(
         req.user.id,
-        dto,
+        file.filename,
         file.path,
         file.mimetype
       );
@@ -40,7 +35,35 @@ export class HealthRecordController {
         data: record,
       });
     } catch (err: any) {
-        next(err);
+      next(err);
+    }
+  }
+
+  async getAllHealthRecords(
+    req: RequestWithUser,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> {
+    try {
+      const userId = (req as any).user?.id;
+
+      if (!userId) {
+        return next({
+          status: 401,
+          message: "User not found",
+        });
+      }
+
+      const allRecords = await this.healthRecordService.fetchHealthRecords(
+        userId
+      );
+
+      res.status(200).json({
+        message: "Health Records Fetch Successfully",
+        data: allRecords,
+      });
+    } catch (error) {
+      next(error);
     }
   }
 }

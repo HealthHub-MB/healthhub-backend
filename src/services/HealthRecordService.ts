@@ -3,8 +3,6 @@ import { Repository } from "typeorm";
 import { HealthRecord } from "../models/HealthRecords";
 import { AppDataSource } from "../config/database";
 import { Patient } from "../models/Patient";
-import { CreateHealthRecordDto } from "../common/dto/health_records.dto";
-
 
 @Service()
 export class HealthRecordService {
@@ -18,12 +16,11 @@ export class HealthRecordService {
 
   async createHealthRecord(
     patientId: number,
-    dto: CreateHealthRecordDto,
+    fileName: string,
     filePath: string,
     fileType: string
   ) {
     try {
-
       const patient = await this.patientRepository.findOne({
         where: { userId: { id: patientId } },
       });
@@ -33,7 +30,7 @@ export class HealthRecordService {
       }
 
       const record = this.healthRecordRepository.create({
-        title: dto.title,
+        title: fileName,
         filePath,
         fileType,
         patient,
@@ -43,6 +40,30 @@ export class HealthRecordService {
     } catch (error: any) {
       if (error.status) throw error;
       throw { status: 500, message: "Failed to add Health Record" };
+    }
+  }
+
+  async fetchHealthRecords(patientId: number) {
+    try {
+      const patient = await this.patientRepository.findOne({
+        where: { userId: { id: patientId } },
+        relations: ['userId'],
+      });
+      console.log("patientId", patient);
+      if (!patient) {
+        throw { status: 404, message: "Patient not found" };
+      }
+
+      const records = await this.healthRecordRepository.find({
+        where: { patient: { id: patient.id } },
+        order: { uploadedAt: "DESC" },
+      });
+
+      console.log("records", records);
+
+      return records;
+    } catch (e) {
+      throw { status: 500, message: "Failed to fetch Health Record" };
     }
   }
 }

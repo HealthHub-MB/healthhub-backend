@@ -35,6 +35,7 @@ const authMiddleware = (req: Request, res: Response, next: NextFunction): Respon
       email: decoded.email,
       role: decoded.role,
     };
+    
 
     return next(); // Pass control to the next middleware or route
   } catch (error) {

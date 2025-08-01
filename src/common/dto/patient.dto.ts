@@ -1,46 +1,55 @@
 import { Type } from "class-transformer";
-import { IsArray, IsNotEmpty, IsNumber, IsOptional, IsString, ValidateNested } from "class-validator";
+import {
+  IsArray,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from "class-validator";
 
-class MedicationDto{
-    @IsString()
-    @IsNotEmpty()
-    medication: string;
+class MedicationDto {
+  @IsString()
+  @IsNotEmpty()
+  medication: string;
 
-    @IsString()
-    @IsNotEmpty()
-    dosage:string;
+  @IsString()
+  @IsNotEmpty()
+  dosage: string;
 
-    @IsString()
-    @IsNotEmpty()
-    frequency: string;
+  @IsString()
+  @IsNotEmpty()
+  frequency: string;
 
-    @IsString()
-    @IsNotEmpty()
-    reason: string;
+  @IsString()
+  @IsNotEmpty()
+  reason: string;
 }
 
-export class CompletePatientProfileDto{
-    @IsNumber()
-    age: number;
+export class CompletePatientProfileDto {
+  @IsNumber()
+  age: number;
 
-    @IsString()
-    @IsNotEmpty()
-    gender: string;
+  @IsString()
+  @IsNotEmpty()
+  gender: string;
 
-     @IsString()
-    @IsNotEmpty()
-    contactNumber: string;
+  @IsString()
+  @IsNotEmpty()
+  contactNumber: string;
 
-    @IsString()
-    @IsOptional()
-    conditions?:string;
+  @IsString()
+  @IsOptional()
+  conditions?: string;
 
-    @IsString()
-    @IsOptional()
-    allergies?:string;
+  @IsString()
+  @IsOptional()
+  allergies?: string;
 
-    @IsArray()
-    @ValidateNested({each: true})
-    @Type(()=>MedicationDto)
-    medications: MedicationDto[];
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => MedicationDto)
+  medications: MedicationDto[];
+
+  patientId: number;
 }
