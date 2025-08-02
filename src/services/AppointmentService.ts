@@ -1,4 +1,4 @@
-import { DeepPartial, Repository } from "typeorm";
+import { DeepPartial, LessThan, MoreThanOrEqual, Repository } from "typeorm";
 import { Appointments } from "../models/Appointments";
 import { DoctorSlot } from "../models/DoctorSlots";
 import { Patient } from "../models/Patient";
@@ -7,7 +7,10 @@ import { CreateAppointmentDto } from "../common/dto/create_appointment.dto";
 import { status, type } from "../interfaces/appointments.interface";
 import { Service } from "typedi";
 import { sendEmail } from "../common/util/sendEmail.util";
-import { AppointmentStatus, UpdateAppointmentStatusDto } from "../common/dto/appointment_status.dto";
+import {
+  AppointmentStatus,
+  UpdateAppointmentStatusDto,
+} from "../common/dto/appointment_status.dto";
 // import { sendEmail } from "../common/util/sendEmail.util";
 
 @Service()
@@ -40,7 +43,7 @@ export class AppointmentService {
       relations: ["userId"],
     });
 
-    console.log("patient:",patientId);
+    console.log("patient:", patientId);
 
     if (!patient) throw { message: "Invalid patient" };
 
@@ -50,7 +53,6 @@ export class AppointmentService {
         slotId: { id: slotId },
       },
     });
-
 
     if (existingAppointment) {
       throw { message: "Slot already booked on selected date" };
@@ -106,7 +108,7 @@ export class AppointmentService {
         "doctorId.userId",
         "patientId",
         "patientId.userId",
-        "slotId"
+        "slotId",
       ],
     });
 
@@ -117,7 +119,7 @@ export class AppointmentService {
     if (!appointment) throw { message: "Appointment not found" };
 
     if (appointment?.doctorId?.userId?.id !== doctorId) {
-        console.log("doctor not authorized")
+      console.log("doctor not authorized");
       throw { message: "Unauthorized to update this appointment" };
     }
 
@@ -148,11 +150,54 @@ export class AppointmentService {
     `;
 
     await sendEmail({
-        to: patientEmail,
-        subject: `Your appointment has been ${statusDto.status}`,
-        html: emailHtml
+      to: patientEmail,
+      subject: `Your appointment has been ${statusDto.status}`,
+      html: emailHtml,
     });
 
     return updatedAppointment;
+  }
+
+  async getUpcomingAppointments(patientId: number) {
+    const today = new Date().toISOString().split("T")[0];
+    //to just take the date in rquired format i.e. YYYY-MM-DD
+
+    console.log(today);
+    console.log(patientId);
+
+    const patient = await this.patientRepository.findOne({
+      where: { userId: { id: patientId } },
+    });
+    if (!patient) {
+      throw new Error("Patient profile not found");
+    }
+
+    return this.appointmentRepository.find({
+      where: {
+        patientId: { id: patient.id },
+        appointmentDate: MoreThanOrEqual(today),
+      },
+      relations: ["doctorId", "slotId", "patientId"],
+      order: { appointmentDate: "ASC" },
+    });
+  }
+
+  async getPastAppointments(patientId: number) {
+    const today = new Date().toISOString().split("T")[0];
+
+    const patient = await this.patientRepository.findOne({
+      where: { userId: { id: patientId } },
+    });
+    if (!patient) {
+      throw new Error("Patient profile not found");
+    }
+    return this.appointmentRepository.find({
+      where: {
+        patientId: { id: patient.id },
+        appointmentDate: LessThan(today),
+      },
+      relations: ["doctorId", "slotId", "patientId"],
+      order: { appointmentDate: "DESC" },
+    });
   }
 }

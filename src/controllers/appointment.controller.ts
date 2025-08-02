@@ -47,4 +47,33 @@ export class AppointmentController {
     }
 
   }
+
+  async getUpcomingAppointments (req: Request, res: Response, next: NextFunction){
+    try{
+        const patientId = (req as any).user?.id;
+        const data = await this.appointmentService.getUpcomingAppointments(patientId);
+
+        console.log(data)
+        res.status(200).json({
+            success: true,
+            data
+        });
+    }catch(error){
+        next(error);
+    }
+  }
+
+  async getPastAppointments (req: Request, res: Response, next: NextFunction){
+        try{
+        const patientId = (req as any).user?.id;
+        const data = await this.appointmentService.getPastAppointments(patientId);
+
+        res.status(200).json({
+            success: true,
+            data
+        });
+    }catch(error){
+        next(error);
+    }
+  }
 }

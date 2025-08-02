@@ -16,5 +16,17 @@ router.patch(
     '/appointments/:id',
     authMiddleware,
     (req, res, next)=>controller.updateAppointmentStatus(req,res,next)
-)
+);
+
+router.get(
+    '/appointments/upcoming',
+    authMiddleware,
+    (req,res,next)=>controller.getUpcomingAppointments(req,res,next)
+);
+
+router.get(
+    '/appointments/past',
+    authMiddleware,
+    (req,res,next)=>controller.getPastAppointments(req,res,next)
+);
 export default router;
