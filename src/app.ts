@@ -2,7 +2,8 @@ import express, { Application } from "express";
 import userRoutes from "./routes/user.routes";
 import doctorRoutes from "./routes/doctor.routes";
 import patientRoutes from './routes/patient.routes';
-import doctorAvailabilityRoutes from './routes/doctor_availability.routes'
+import doctorAvailabilityRoutes from './routes/doctor_availability.routes';
+import appointmentRoutes from './routes/appointments.routes';
 import { errorHandler } from "./middleware/errorHandler";
 import cors from "cors";
 export class App {
@@ -24,6 +25,7 @@ export class App {
     this.app.use("/api/doctors", doctorRoutes);
     this.app.use("/api/patients",patientRoutes);
     this.app.use("/doctor",doctorAvailabilityRoutes);
+    this.app.use("/api",appointmentRoutes);
   }
   private initializeErrorHanding(): void {
     this.app.use(errorHandler);

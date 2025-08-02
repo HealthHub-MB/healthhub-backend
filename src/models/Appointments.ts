@@ -19,7 +19,7 @@ export class Appointments {
   @Column({ type: "uuid", unique: true, default: () => "gen_random_uuid()" })
   uuid: string;
 
-  @ManyToOne(() => Patient)
+  @ManyToOne(() => Patient,(patient) => patient.appointments)
   @JoinColumn({ name: "patient_id" })
   patientId: Patient;
 
@@ -35,7 +35,10 @@ export class Appointments {
   status: status;
 
   @Column({type:'enum', enum: type})
-  type: type;
+  type: type;//consultation or follow-up
+
+  @Column({type: 'date'})
+  appointmentDate: string;
 
   @CreateDateColumn({name: 'created_at'})
   createdAt: Date;
