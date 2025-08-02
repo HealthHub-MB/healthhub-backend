@@ -76,4 +76,16 @@ export class AppointmentController {
         next(error);
     }
   }
+
+  async getDoctorAppointments (req: Request, res: Response, next: NextFunction){
+    try{
+        const doctorID = (req as any).user?.id;
+
+        const data = await this.appointmentService.getDoctorAppointments(doctorID);
+        res.status(200).json(data);
+
+    }catch(error){
+        next(error)
+    }
+  }
 }

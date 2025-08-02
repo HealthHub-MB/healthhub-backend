@@ -1,4 +1,10 @@
-import { DeepPartial, LessThan, MoreThanOrEqual, Repository } from "typeorm";
+import {
+  DeepPartial,
+  Equal,
+  LessThan,
+  MoreThanOrEqual,
+  Repository,
+} from "typeorm";
 import { Appointments } from "../models/Appointments";
 import { DoctorSlot } from "../models/DoctorSlots";
 import { Patient } from "../models/Patient";
@@ -11,6 +17,7 @@ import {
   AppointmentStatus,
   UpdateAppointmentStatusDto,
 } from "../common/dto/appointment_status.dto";
+import { Doctor } from "../models/Doctor";
 // import { sendEmail } from "../common/util/sendEmail.util";
 
 @Service()
@@ -18,11 +25,13 @@ export class AppointmentService {
   private appointmentRepository: Repository<Appointments>;
   private slotRepository: Repository<DoctorSlot>;
   private patientRepository: Repository<Patient>;
+  private doctorRepository: Repository<Doctor>;
 
   constructor() {
     this.appointmentRepository = AppDataSource.getRepository(Appointments);
     this.slotRepository = AppDataSource.getRepository(DoctorSlot);
     this.patientRepository = AppDataSource.getRepository(Patient);
+    this.doctorRepository = AppDataSource.getRepository(Doctor);
   }
 
   async createAppointment(
@@ -199,5 +208,44 @@ export class AppointmentService {
       relations: ["doctorId", "slotId", "patientId"],
       order: { appointmentDate: "DESC" },
     });
+  }
+
+  async getDoctorAppointments(doctorID: number) {
+    const today = new Date().toISOString().split("T")[0];
+
+    const doctor = await this.doctorRepository.findOne({
+      where: { userId: {id: doctorID} },
+    });
+    if (!doctor) {
+      throw new Error("Doctor profile not found");
+    }
+
+    const upcomingAppointments = await this.appointmentRepository.find({
+      where: {
+        doctorId: { id: doctor.id },
+        status: Equal(status.ACCEPTED),
+        appointmentDate: MoreThanOrEqual(today),
+      },
+      relations: ["patientId"],
+      order: {
+        appointmentDate: "ASC",
+      },
+    });
+
+    const requestedAppointments = await this.appointmentRepository.find({
+      where: {
+        doctorId: { id: doctor.id },
+        status: Equal(status.PENDING),
+      },
+      relations: ["patientId"],
+      order: {
+        appointmentDate: "ASC",
+      },
+    });
+
+    return {
+      upcomingAppointments,
+      requestedAppointments,
+    };
   }
 }

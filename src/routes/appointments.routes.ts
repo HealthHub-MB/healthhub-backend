@@ -12,7 +12,7 @@ router.post(
     (req, res, next)=>controller.createAppointment(req, res, next)
 );
 
-router.patch(
+router.patch(//for doctor
     '/appointments/:id',
     authMiddleware,
     (req, res, next)=>controller.updateAppointmentStatus(req,res,next)
@@ -28,5 +28,11 @@ router.get(
     '/appointments/past',
     authMiddleware,
     (req,res,next)=>controller.getPastAppointments(req,res,next)
+);
+
+router.get(
+    '/doctor/appointments',
+    authMiddleware,
+    (req,res,next)=>controller.getDoctorAppointments(req,res,next)
 );
 export default router;
