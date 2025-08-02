@@ -33,4 +33,5 @@ router.put(
     authMiddleware,
     (req,res,next)=> doctorController.updateProfile(req,res,next)
 );
+
 export default router;

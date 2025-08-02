@@ -2,6 +2,7 @@ import { Inject, Service } from "typedi";
 import { AppointmentService } from "../services/AppointmentService";
 import { Request, Response, NextFunction } from "express";
 import { CreateAppointmentDto } from "../common/dto/create_appointment.dto";
+import { UpdateAppointmentStatusDto } from "../common/dto/appointment_status.dto";
 
 @Service()
 export class AppointmentController {
@@ -22,5 +23,28 @@ export class AppointmentController {
     } catch (error) {
       next(error);
     }
+  }
+
+  async updateAppointmentStatus (req: Request, res: Response, next: NextFunction){
+    try{
+        const doctorId = (req as any).user?.id;
+        const appointmentId = parseInt(req.params.id);
+        const dto: UpdateAppointmentStatusDto = req.body;
+
+        const result = await this.appointmentService.updateAppointmentStatus(
+            doctorId,
+            appointmentId,
+            dto
+        );
+
+        res.status(200).json({
+            message: `Appointment ${dto.status}`,
+            data: result
+        });
+
+    }catch(error){
+        next(error);
+    }
+
   }
 }

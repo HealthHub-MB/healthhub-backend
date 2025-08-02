@@ -12,4 +12,9 @@ router.post(
     (req, res, next)=>controller.createAppointment(req, res, next)
 );
 
+router.patch(
+    '/appointments/:id',
+    authMiddleware,
+    (req, res, next)=>controller.updateAppointmentStatus(req,res,next)
+)
 export default router;
