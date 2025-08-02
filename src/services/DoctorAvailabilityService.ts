@@ -6,6 +6,7 @@ import { AppDataSource } from "../config/database";
 import { CreateDoctorAvailabilityDto } from "../common/dto/doctor_availabiloty.dto";
 import { generateTimeSlots } from "../common/util/generateTimeslots.util";
 import { Doctor } from "../models/Doctor";
+import { addDays,format } from "date-fns";
 
 @Service()
 export class DoctorAvailabilityService {
@@ -142,7 +143,7 @@ export class DoctorAvailabilityService {
 }
 
 
-  async getDocAvailabilityAndSlots(doctorId: number){
+  async getDocAvailabilityAndSlots(doctorId: number, daysAhead=30){
     const doctor = await this.doctorRepository.findOne({
       where: {userId: {id: doctorId}},
     });
@@ -151,15 +152,48 @@ export class DoctorAvailabilityService {
       throw {status: 404, message: "Doctor not found"};
     }
 
-    const availabilities = await this.doctorAvailabilityRepository.find({
-      where: {doctorId: {id: doctor.id}},
-      relations:["slots"],
-      order:{
-        weekDay: "ASC",
-        startTime: "ASC"
-      }
-    })
+    //get all slots 
 
-    return availabilities;
+    const slots = await this.slotRepository.find({
+      where: { doctorId: {id: doctor.id}, isBooked: false},
+      relations: ["availabilityId"],
+      order: { weekDay: "ASC", startTime: "ASC"},
+    });
+
+    //mapping(week day and slots)
+
+    const weekdaySlotsMap : Record<string, DoctorSlot[]> = {};
+    for(const slot of slots){
+      if(!weekdaySlotsMap[slot.weekDay]){
+        weekdaySlotsMap[slot.weekDay] = [];
+      }
+      weekdaySlotsMap[slot.weekDay].push(slot);
+    }
+
+    //loop through next 30days and match weekdays
+
+    const result: Array<{
+      date: string;
+      weekDay: string;
+      slots: DoctorSlot[];
+    }> = [];
+
+
+    for(let i =0; i< daysAhead; i++){
+      const dateObj = addDays(new Date(), i); //dateObj becomes the date that is i days from today
+      const weekDay = dateObj.toLocaleString("en-US",{weekday: "long"}).toLowerCase();
+      //this coverts the date to a day name like "Monday", taking full day name and then converting into lowercase
+
+      const availableSlots = weekdaySlotsMap[weekDay];
+      if(availableSlots && availableSlots.length > 0){
+        result.push({
+          date: format(dateObj, "yyyy-MM-dd"),
+          weekDay,
+          slots: availableSlots
+        });
+      }
+    }
+
+    return result;
   }
 }
