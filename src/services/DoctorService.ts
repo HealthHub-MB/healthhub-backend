@@ -53,7 +53,7 @@ export class DoctorService {
       throw { status: 500, message: "Failed to create doctor profile" };
     }
   }
-
+//fetch doctor by logedin userId (doctor uses it)
   async getDoctorProfile(userId: number): Promise<Doctor | null> {
     try {
       const doctor = await this.doctorRepository.findOne({
@@ -62,7 +62,7 @@ export class DoctorService {
       });
 
       if (!doctor) {
-        throw { status: 404, message: "Patient not found" };
+        throw { status: 404, message: "Doctor not found" };
       }
 
       return doctor;
@@ -72,6 +72,26 @@ export class DoctorService {
     }
   }
 
+  //fetch full doctor profle by id (patient)
+  async getDoctorProfileById(doctorId: number): Promise<Doctor | null> {
+    try {
+      const doctor = await this.doctorRepository.findOne({
+        where: { id: doctorId },
+        relations: ["availabilities", "slots", "appointments", "userId"],
+      });
+
+      if (!doctor) {
+        throw { status: 404, message: "Doctor not found" };
+      }
+
+      return doctor;
+    } catch (error: any) {
+      if (error.status) throw error;
+      throw { status: 500, message: "Failed to get doctor profile" };
+    }
+  }
+
+  //filtering and pagination (patient)
   async getAllDoctors(options: DoctorFilterOptions = {}) {
     // return await this.doctorRepository.find({
     //   relations:{
@@ -103,16 +123,19 @@ export class DoctorService {
       .leftJoinAndSelect("doctor.appointments", "appointments")
       .leftJoinAndSelect("doctor.slots", "slots");
 
-    if(name){
-      query.andWhere("LOWER(user.fullName) LIKE LOWER(:name)",{
-        name: `%${name}%`
-      })
+    if (name) {
+      query.andWhere("LOWER(user.fullName) LIKE LOWER(:name)", {
+        name: `%${name}%`,
+      });
     }
 
-    if(specialization){
-      query.andWhere("LOWER(doctor.specialization) LIKE LOWER(:specialization)",{
-        specialization: `%${specialization}%`
-      })
+    if (specialization) {
+      query.andWhere(
+        "LOWER(doctor.specialization) LIKE LOWER(:specialization)",
+        {
+          specialization: `%${specialization}%`,
+        }
+      );
     }
 
     query.skip((page - 1) * limit).take(limit);
@@ -123,21 +146,24 @@ export class DoctorService {
       data: doctors,
       total,
       page,
-      limit
-    }
+      limit,
+    };
   }
 
-  async updateDoctorProfile(userId: number, dto: UpdateDoctorProfileDto): Promise<Doctor>{
+  async updateDoctorProfile(
+    userId: number,
+    dto: UpdateDoctorProfileDto
+  ): Promise<Doctor> {
     const doctor = await this.doctorRepository.findOne({
-      where: {userId: {id: userId}},
+      where: { userId: { id: userId } },
       relations: ["userId"],
-    })
+    });
 
-    if(!doctor){
-      throw {status: 404, message: "Docotor not found"};
+    if (!doctor) {
+      throw { status: 404, message: "Docotor not found" };
     }
 
-    Object.assign(doctor,dto);
+    Object.assign(doctor, dto);
 
     return await this.doctorRepository.save(doctor);
   }

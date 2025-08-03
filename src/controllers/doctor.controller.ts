@@ -28,7 +28,7 @@ export class DoctorController {
       next(error);
     }
   }
-
+//fetch own profile using jwt (doctor uses it)
   async getProfile(req: Request, res: Response, next: NextFunction): Promise<void> {
     try{
       const userId = (req as any).user?.id;
@@ -54,7 +54,35 @@ export class DoctorController {
     }
   }
 
-  async getAllDoctors(req: Request, res: Response, next: NextFunction): Promise<Response | void>{
+  //fetch doctor profile by doctorId(params) (patient uses it)
+    async getProfileById(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try{
+      // const doctorId = (req as any).user?.id;
+      const doctorId = parseInt(req.params.id);
+
+      if(!doctorId){
+        return next({
+          status: 400, message: 'Invalid doctor ID'
+        })
+      }
+
+      const doctor = await this.doctorService.getDoctorProfileById(doctorId);
+
+      if(!doctor){
+        res.status(404).json({message: "Doctor profile not found"});
+      }
+
+      res.status(200).json({
+        message: 'Doctor profile fetched successfully',
+        data: doctor
+      })
+    }catch(error){
+      next(error);
+    }
+  }
+
+  //fetch paginated list of doctors (patient uses it)
+  async getAllDoctorsForPatient(req: Request, res: Response, next: NextFunction): Promise<Response | void>{
     try{
       // const doctors = await this.doctorService.getAllDoctors();
       const {name, specialization, page, limit} = req.query;
