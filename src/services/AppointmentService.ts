@@ -226,7 +226,7 @@ export class AppointmentService {
         status: Equal(status.ACCEPTED),
         appointmentDate: MoreThanOrEqual(today),
       },
-      relations: ["patientId"],
+      relations: ["patientId","patientId.userId"],
       order: {
         appointmentDate: "ASC",
       },
@@ -237,7 +237,7 @@ export class AppointmentService {
         doctorId: { id: doctor.id },
         status: Equal(status.PENDING),
       },
-      relations: ["patientId"],
+      relations: ["patientId","patientId.userId"],
       order: {
         appointmentDate: "ASC",
       },
