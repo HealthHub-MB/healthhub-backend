@@ -153,6 +153,8 @@ export class PatientService {
 
       return {
         id: patient.id,
+        fullName: patient.userId.fullName,
+        email: patient.userId.email,
         age: patient.age,
         gender: patient.gender,
         contactNumber: patient.contactNumber,

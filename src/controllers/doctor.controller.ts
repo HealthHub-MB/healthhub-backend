@@ -3,10 +3,11 @@ import { CreateDoctorDto } from "../common/dto/doctor.dto";
 import { Request, Response, NextFunction } from "express";
 import { DoctorService } from "../services/DoctorService";
 import { UpdateDoctorProfileDto } from "../common/dto/update_doctor_profile.dto";
+import { PatientService } from "../services/PatientService";
 
 @Service()
 export class DoctorController {
-  constructor(@Inject() private doctorService: DoctorService) {}
+  constructor(@Inject() private doctorService: DoctorService, @Inject() private patientService: PatientService) {}
 
   async createProfile(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
@@ -118,6 +119,35 @@ export class DoctorController {
 
     }catch(error){
       next(error);
+    }
+  }
+
+  //doctor can get patient profile id
+  async getPatientProfileById(req: Request, res: Response, next: NextFunction){
+    try{
+      const patientId = parseInt(req.params.id);
+
+      if(!patientId){
+        return next({
+          status: 400,
+          message: "Invalid patient ID"
+        })
+      }
+
+      const patient = await this.patientService.getPatientProfile(patientId);
+
+      if(!patient){
+        return res.status(404).json({
+          message: "Patient not found"
+        });
+      }
+
+      return res.status(200).json({
+        message: "Patient profile fetched successfully!",
+        data: patient
+      });
+    }catch(error){
+      next(error)
     }
   }
 }
