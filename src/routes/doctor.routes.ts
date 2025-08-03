@@ -48,4 +48,5 @@ router.get(
     (req,res,next)=>doctorController.getProfileById(req,res,next)
 )
 
+
 export default router;
