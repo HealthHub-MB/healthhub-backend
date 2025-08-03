@@ -46,7 +46,14 @@ router.get(
     authMiddleware,
     authorizeRole('patient'),
     (req,res,next)=>doctorController.getProfileById(req,res,next)
-)
+);
 
+//GET /api/doctors/patients/:id/profile
+router.get(
+    '/patients/:id/profile',
+    authMiddleware,
+    authorizeRole('doctor'),
+    (req,res,next)=>doctorController.getPatientProfileById(req,res,next)
+);
 
 export default router;
