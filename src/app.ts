@@ -6,6 +6,7 @@ import doctorAvailabilityRoutes from './routes/doctor_availability.routes';
 import appointmentRoutes from './routes/appointments.routes';
 import { errorHandler } from "./middleware/errorHandler";
 import cors from "cors";
+import path from "path";
 export class App {
   public app: Application;
   public cors;
@@ -19,6 +20,7 @@ export class App {
   private initializeMiddlewares(): void {
     this.app.use(express.json()); //to parse json req
     this.app.use(cors());
+    this.app.use('/uploads', express.static(path.join(__dirname,'uploads')));
   }
   private initializeRoutes(): void {
     this.app.use("/api/users", userRoutes);
