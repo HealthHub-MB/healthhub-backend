@@ -22,17 +22,24 @@ export class HealthRecordController {
         .status(403)
         .json({ message: "Only patients can upload health records" });
     }
+
+    
+    
     try {
+      const fileUrl = `${req.protocol}://${req.get('host')}/uploads/health_records/${file.filename}`;
       const record = await this.healthRecordService.createHealthRecord(
         req.user.id,
         file.filename,
-        file.path,
+        fileUrl,
         file.mimetype
       );
 
       return res.status(201).json({
         message: "Health record uploaded successfully",
-        data: record,
+        data: {
+          ...record,
+          filePath: fileUrl
+        },
       });
     } catch (err: any) {
       next(err);

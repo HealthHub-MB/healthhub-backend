@@ -115,7 +115,7 @@ export class DoctorService {
 
     // let's apply pagination and searching
 
-    const { name, specialization, page = 1, limit = 5 } = options;
+    const { name, specialization, page = 1, limit = 20 } = options;
 
     const query = this.doctorRepository
       .createQueryBuilder("doctor")
